@@ -1,0 +1,12 @@
+# Firebase Admin SDK private keys (NEVER commit these!)
+*firebase-adminsdk*.json
+serviceAccountKey.json
+backend/database/fb-firestore/sdk-key.txt
+
+# Environment and dependencies
+.env
+.env.local
+node_modules/
+.DS_Store
+Thumbs.db
+.firebase/

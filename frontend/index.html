@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070707" />
+  <title>4 Taste Restaurant — Flame-Crafted Menu</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!-- Background Ambient Glow -->
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#top" class="brand">
+        <img src="assets/logo.jpg" alt="4 Taste Restaurant logo" class="brand__logo" />
+        <div class="brand__text">
+          <span class="brand__name">4 Taste</span>
+          <span class="brand__sub" id="brandSub">RESTAURANT</span>
+        </div>
+      </a>
+
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn lang-btn--active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="ku" aria-pressed="false">کوردی</button>
+        <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">عربي</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__logo-wrap">
+          <div class="hero__ring" aria-hidden="true"></div>
+          <img src="assets/logo.jpg" alt="4 Taste Restaurant" class="hero__logo" />
+        </div>
+
+        <p class="hero__eyebrow" id="heroEyebrow">BOLD FLAVORS • OPEN FIRE • FRESH DAILY</p>
+        <h1 class="hero__title">
+          <span id="heroTitleBefore">Crafted for Every </span><span class="text-accent"
+            id="heroTitleAccent">Taste</span>
+        </h1>
+
+        <div class="diamond-divider" aria-hidden="true">
+          <span class="diamond-divider__line"></span>
+          <span class="diamond-divider__gem"></span>
+          <span class="diamond-divider__line"></span>
+        </div>
+
+        <p class="hero__subtitle" id="heroSubtitle">
+          Flame-seared burgers, fresh doner, stone-baked pizza, baked lasagna, crisp salads, loaded sides, and signature
+          drinks — updated live from our kitchen.
+        </p>
+
+        <div class="hero__cta">
+          <a href="#menu" class="btn btn--primary" id="exploreMenuBtn">Explore Menu</a>
+        </div>
+
+        <div class="hero__highlights">
+          <div class="highlight-card">
+            <span class="highlight-card__num">100%</span>
+            <span class="highlight-card__label" id="highlight1Label">Fresh Ingredients</span>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-card__num">7</span>
+            <span class="highlight-card__label" id="highlight2Label">Food Categories</span>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-card__num">4 Taste</span>
+            <span class="highlight-card__label" id="highlight3Label">Signature Sauces</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-header__tag" id="sectionTag">OUR MENU</span>
+          <h2 class="section-header__title" id="sectionTitle">Signature Dishes</h2>
+          <div class="diamond-divider diamond-divider--compact" aria-hidden="true">
+            <span class="diamond-divider__line"></span>
+            <span class="diamond-divider__gem"></span>
+            <span class="diamond-divider__line"></span>
+          </div>
+        </div>
+
+        <!-- Controls Bar -->
+        <div class="controls-bar">
+          <div class="search-box">
+            <span class="search-box__icon" aria-hidden="true">⌕</span>
+            <input type="search" id="searchInput" class="search-box__input" placeholder="Search dishes, ingredients..."
+              aria-label="Search menu items" />
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Menu categories"></div>
+
+        <!-- Doner Ingredients Note (shown only when viewing Doner category) -->
+        <div class="category-note" id="donerNote" hidden>
+          <span class="category-note__icon" aria-hidden="true">🥙</span>
+          <div class="category-note__text">
+            <strong id="donerNoteTitle">Freshly Prepared</strong>
+            <span id="donerNoteText">All our doners consist of lettuce, tomato, onions, and sauce. Let us know for any
+              special instructions.</span>
+          </div>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-state__icon" aria-hidden="true">🍽</div>
+          <h3 id="emptyTitle">No dishes found</h3>
+          <p id="emptyDesc">Try clearing your search or switching to a different category.</p>
+          <button class="btn btn--outline btn--sm" id="resetFiltersBtn" type="button">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="assets/logo.jpg" alt="4 Taste Restaurant" class="footer__logo" />
+        <div>
+          <p class="footer__title">4 Taste Restaurant</p>
+          <p class="footer__muted" id="footerHours">Saturday – Thursday • 12:00 PM – 11:00 PM</p>
+        </div>
+      </div>
+      <div class="footer__meta">
+        <p id="footerClosed" style="color:var(--danger);font-weight:600;">Fridays: Closed</p>
+        <p style="margin-top:0.35rem;">
+          <a href="tel:+9647513403400" dir="ltr"
+            style="color:var(--accent-bright);font-weight:700;text-decoration:none;display:inline-block;">
+            📞 +964 751-340-3400
+          </a>
+        </p>
+        <p class="footer__muted" style="margin-top:0.5rem;">© <span id="footerYear"></span> <span id="footerRights">4
+            Taste Restaurant. All rights reserved.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dish Detail Modal -->
+  <div class="modal-overlay" id="dishModal" hidden aria-modal="true" role="dialog" aria-labelledby="dishModalTitle">
+    <div class="modal dish-modal">
+      <button class="modal__close" data-close-modal="dishModal" aria-label="Close dish details">&times;</button>
+      <div class="dish-modal__media">
+        <img id="dishModalImage" src="" alt="" />
+      </div>
+      <div class="dish-modal__body">
+        <span class="dish-modal__category" id="dishModalCategory"></span>
+        <div class="dish-modal__header">
+          <h3 id="dishModalTitle"></h3>
+          <span class="dish-modal__price" id="dishModalPrice"></span>
+        </div>
+        <p class="dish-modal__desc" id="dishModalDesc"></p>
+
+        <!-- View-only Options List (shown when dish has variants/combo) -->
+        <div class="dish-options" id="dishOptionsSection" hidden>
+          <span class="dish-options__label" id="dishOptionsLabel">Options</span>
+          <div class="options-list" id="dishModalOptionsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
