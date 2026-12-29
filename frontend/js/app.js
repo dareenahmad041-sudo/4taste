@@ -1,14 +1,14 @@
 // Main application controller for 4 Taste Restaurant Menu (View-Only, EN / KU / AR)
 
-import { DEFAULT_CATEGORIES, DEFAULT_MENU_ITEMS } from "./default-menu.js";
-import { subscribeToMenu } from "./menu-service.js";
+import { DEFAULT_CATEGORIES, DEFAULT_MENU_ITEMS } from "./default-menu.js?v=3";
+import { subscribeToMenu } from "./menu-service.js?v=3";
 import {
   UI_STRINGS,
   CATEGORY_LABELS,
   OPTION_LABELS,
   VARIANT_LABELS,
   DISH_TRANSLATIONS
-} from "./translations.js";
+} from "./translations.js?v=3";
 
 const LANG_STORAGE_KEY = "four_taste_lang_v1";
 
@@ -65,6 +65,7 @@ const el = {
   donerNote: document.getElementById("donerNote"),
   donerNoteTitle: document.getElementById("donerNoteTitle"),
   donerNoteText: document.getElementById("donerNoteText"),
+  allergyNoticeText: document.getElementById("allergyNoticeText"),
 
   categoryTabs: document.getElementById("categoryTabs"),
   searchInput: document.getElementById("searchInput"),
@@ -114,7 +115,7 @@ function translateDish(item) {
   const entry = DISH_TRANSLATIONS[item.name]?.[state.lang];
   return {
     name: entry?.name || item.name,
-    description: entry?.desc || item.description
+    description: entry && "desc" in entry ? entry.desc : item.description
   };
 }
 
@@ -157,6 +158,7 @@ function applyLanguage(lang) {
   if (el.footerRights) el.footerRights.textContent = strings.rights;
   if (el.donerNoteTitle) el.donerNoteTitle.textContent = strings.donerNoteTitle;
   if (el.donerNoteText) el.donerNoteText.textContent = strings.donerNoteText;
+  if (el.allergyNoticeText) el.allergyNoticeText.textContent = strings.allergyNotice;
 
   renderCategoryTabs();
   renderMenuGrid();
@@ -320,7 +322,7 @@ function renderMenuGrid() {
               <h3 class="dish-card__title" data-view-id="${escapeHtml(item.id)}" style="cursor:pointer;">${escapeHtml(translated.name)}</h3>
               <span class="dish-card__price">${escapeHtml(priceDisplay)}</span>
             </div>
-            <p class="dish-card__desc">${escapeHtml(translated.description)}</p>
+            ${translated.description ? `<p class="dish-card__desc">${escapeHtml(translated.description)}</p>` : ""}
             ${optionsPanelHtml}
             <div class="dish-card__footer" style="justify-content:flex-end;">
               <span class="dish-card__meta" data-view-id="${escapeHtml(item.id)}" style="color:var(--accent-bright);font-weight:600;cursor:pointer;">${escapeHtml(t("details"))}</span>
@@ -370,6 +372,7 @@ function openDishModal(id) {
         : ""
       : formatPrice(item.price);
   el.dishModalDesc.textContent = translated.description;
+  el.dishModalDesc.hidden = !translated.description;
 
   el.dishOptionsSection.hidden = !hasOptions;
   if (hasOptions) {

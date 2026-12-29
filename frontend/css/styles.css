@@ -493,6 +493,22 @@ html[dir="rtl"] .modal__close {
   box-shadow: var(--shadow-glow);
 }
 
+.allergy-notice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 0.4rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 106, 19, 0.08);
+  border: 1px solid var(--accent-border);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
 .hero__eyebrow {
   font-size: 0.76rem;
   font-weight: 700;
@@ -1823,7 +1839,23 @@ html[dir="rtl"] .category-note__text strong {
     height: 124px;
   }
 
-  .hero__eyebrow {
+  .allergy-notice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 0.4rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 106, 19, 0.08);
+  border: 1px solid var(--accent-border);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.hero__eyebrow {
     font-size: 0.68rem;
     letter-spacing: 0.18em;
   }

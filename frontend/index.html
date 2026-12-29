@@ -12,7 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=2" />
 </head>
 
 <body>
@@ -48,22 +48,16 @@
           <img src="assets/logo.jpg" alt="4 Taste Restaurant" class="hero__logo" />
         </div>
 
-        <p class="hero__eyebrow" id="heroEyebrow">BOLD FLAVORS • OPEN FIRE • FRESH DAILY</p>
-        <h1 class="hero__title">
-          <span id="heroTitleBefore">Crafted for Every </span><span class="text-accent"
-            id="heroTitleAccent">Taste</span>
-        </h1>
+        <p class="allergy-notice" id="allergyNotice">
+          <span aria-hidden="true">⚠️</span>
+          <span id="allergyNoticeText">For your safety, please inform us of any allergy.</span>
+        </p>
 
         <div class="diamond-divider" aria-hidden="true">
           <span class="diamond-divider__line"></span>
           <span class="diamond-divider__gem"></span>
           <span class="diamond-divider__line"></span>
         </div>
-
-        <p class="hero__subtitle" id="heroSubtitle">
-          Flame-seared burgers, fresh doner, stone-baked pizza, baked lasagna, crisp salads, loaded sides, and signature
-          drinks — updated live from our kitchen.
-        </p>
 
         <div class="hero__cta">
           <a href="#menu" class="btn btn--primary" id="exploreMenuBtn">Explore Menu</a>
@@ -186,7 +180,7 @@
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js?v=3"></script>
 </body>
 
 </html>
